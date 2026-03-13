@@ -223,11 +223,32 @@ body {
 }
 
 /* ── Preview Pane ────────────────────────────────────── */
-.preview-pane {
-  flex: 1;
+.preview-section {
   position: relative;
-  overflow: hidden;
+}
+
+.preview-pane-inner {
+  flex: 1;
+  overflow: auto;
   background: #fff;
+  color: #111;
+  position: absolute;
+  inset: 0;
+}
+
+.preview-output {
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+.preview-error {
+  background: #fdecea;
+  color: #c0392b;
+  padding: 10px 14px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  border-bottom: 1px solid #f5b7b1;
+  font-family: monospace;
 }
 
 .preview-empty {

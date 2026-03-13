@@ -1,24 +1,23 @@
-import Editor from "@monaco-editor/react";
+import CodeMirror from "@uiw/react-codemirror";
+import { javascript } from "@codemirror/lang-javascript";
+import { oneDark } from "@codemirror/theme-one-dark";
 
 export default function CodeEditor({ value, onChange }) {
   return (
     <div className="editor-wrapper">
-      <Editor
-        height="320px"
-        defaultLanguage="javascript"
-        theme="vs-dark"
+      <CodeMirror
         value={value}
-        onChange={(val) => onChange(val ?? "")}
-        options={{
-          fontSize: 14,
-          minimap: { enabled: false },
-          scrollBeyondLastLine: false,
-          lineNumbers: "on",
-          wordWrap: "on",
+        height="320px"
+        theme={oneDark}
+        extensions={[javascript({ jsx: true })]}
+        onChange={onChange}
+        basicSetup={{
+          lineNumbers: true,
+          highlightActiveLine: true,
+          indentOnInput: true,
           tabSize: 2,
-          automaticLayout: true,
-          padding: { top: 12 },
         }}
+        style={{ fontSize: "14px" }}
       />
     </div>
   );
